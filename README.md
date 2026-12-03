@@ -74,7 +74,7 @@ titles), then the outlet in `<em>`.
 ## Updating the CV
 
 The full CV PDF is built from `files/cv.tex`, a copy of
-`2_University/1-Job Hunt/1_Resources/1.CV/main_research.tex`. Edit the source there, copy it over, run
+`2_University/1-Job Hunt/1_Resources/1_CV/main_research.tex`. Edit the source there, copy it over, run
 `pdflatex cv.tex` in `files/`, and keep `cv.html` in step by hand.
 
 ## Photos
