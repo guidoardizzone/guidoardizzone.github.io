@@ -1,7 +1,8 @@
 /* ==========================================================================
    Guido Ardizzone — personal site
    One stylesheet, shared across all pages. No build step, no external requests.
-   Palette: "Léman blue" — a single desaturated blue accent on warm off-white.
+   Palette: "Ink and ivory" — a navy band (header, footer) over an ivory page,
+   with the navy-blue and burgundy of the job market paper's figures as accents.
    ========================================================================== */
 
 :root {
@@ -17,16 +18,29 @@
   --step-3: 2.197rem;   /* ~35px */
   --step--1: 0.9rem;    /* ~14.4px, metadata */
 
-  /* Light theme */
-  --bg: #faf9f6;
-  --fg: #1a1a1a;
-  --muted: #5a5f66;
-  --accent: #1f5fa8;      /* same blue as the CV PDF (cvblue); ~6:1 on --bg */
-  --accent-hover: #174a85;
-  --rule: #e4e2dc;
-  --card: #ffffff;        /* clean white panels with a hairline border */
-  --ink: #1e252e;         /* near-black for pill buttons */
-  --ink-fg: #f7f6f2;
+  /* Page */
+  --bg: #f6f2ea;          /* ivory */
+  --fg: #1b1f27;
+  --muted: #5d6370;
+  --heading: #14263d;     /* navy, for headings and titles */
+  --rule: #e3ddd0;
+  --card: #fffdf9;
+  --shadow: 0 1px 2px rgba(20, 38, 61, 0.07), 0 8px 24px rgba(20, 38, 61, 0.07);
+  --shadow-hover: 0 2px 4px rgba(20, 38, 61, 0.08), 0 14px 32px rgba(20, 38, 61, 0.12);
+
+  /* Accents: navy-blue and burgundy are the two series colours of the JMP figure */
+  --accent: #1f4e79;      /* links; ~8:1 on --bg */
+  --accent-hover: #8b2f3a;
+  --wine: #8b2f3a;        /* job market paper, section marks */
+  --sand: #8a7a55;        /* work in progress */
+
+  /* Navy band (header and footer) */
+  --navy: #14263d;
+  --band-fg: #f3efe6;
+  --band-soft: #d9d4c8;
+  --band-muted: #aab4c3;
+  --band-line: rgba(243, 239, 230, 0.22);
+  --gold: #d2bf91;
 
   --measure: 76rem;     /* one centred column for every page: nav, content, footer share edges */
   --gap: 1.5rem;
@@ -34,15 +48,19 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #14181d;
-    --fg: #e6e6e3;
-    --muted: #9aa1a9;
-    --accent: #86b4ea;
-    --accent-hover: #aecdf2;
-    --rule: #2a3038;
-    --card: #1b2027;
-    --ink: #e9e9e6;
-    --ink-fg: #14181d;
+    --bg: #10151c;
+    --fg: #e8e4da;
+    --muted: #9aa2ae;
+    --heading: #e2e8f1;
+    --rule: #27313d;
+    --card: #171e28;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.28);
+    --shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.4), 0 14px 32px rgba(0, 0, 0, 0.4);
+    --accent: #8fb8e3;
+    --accent-hover: #e3a0a8;
+    --wine: #e0939c;
+    --sand: #c2b38f;
+    --navy: #0b1726;
   }
 }
 
@@ -66,13 +84,76 @@ img { max-width: 100%; height: auto; display: block; }
 .wrap {
   max-width: var(--measure);
   margin-inline: auto;
-  padding: 1.75rem clamp(1.25rem, 4vw, 3.5rem) 5rem;
+  padding: 1.75rem clamp(1.25rem, 4vw, 3.5rem) 0;
 }
 
 /* Inner pages use the full column; running text keeps a readable line length */
 .prose p { max-width: 70ch; }
 
-/* ------------------------------------------------------------------ Nav */
+/* ------------------------------------------------------------------ Type */
+h1, h2, h3 { font-family: var(--font-sans); line-height: 1.2; font-weight: 650; }
+p { margin: 0 0 1rem; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:hover { color: var(--accent-hover); }
+strong { font-weight: 700; }
+
+/* Section headings: serif, navy, with a short burgundy mark above */
+.section-label,
+.card-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: var(--step-2);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--heading);
+  margin: 3.25rem 0 1.1rem;
+  padding: 0;
+  border: 0;
+}
+.section-label::before,
+.card-title::before {
+  content: "";
+  display: block;
+  width: 2.25rem;
+  height: 3px;
+  background: var(--wine);
+  margin-bottom: 0.7rem;
+}
+
+/* Small uppercase status labels */
+.tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------ Band (header)
+   Every page opens with a navy band holding the nav. The home band holds the
+   hero; inner bands show one of Guido's photos under a navy scrim, with the
+   page title at the bottom-left. */
+.banner {
+  position: relative;
+  color: var(--band-fg);
+  background:
+    linear-gradient(100deg, rgba(12, 25, 42, 0.93) 0%, rgba(12, 25, 42, 0.80) 42%, rgba(12, 25, 42, 0.30) 100%),
+    var(--bg-photo) var(--bg-pos, center) / cover no-repeat,
+    var(--navy);
+}
+.band-home { background: var(--navy); }
+
+.banner-inner {
+  display: flex;
+  flex-direction: column;
+  min-height: clamp(16rem, 38vh, 23rem);
+  padding-bottom: 5.5rem;      /* room for the content sheet that overlaps the band */
+}
+.band-home .banner-inner { min-height: 0; padding-bottom: 3.75rem; }
+
 .site-nav {
   font-family: var(--font-sans);
   font-size: var(--step--1);
@@ -81,78 +162,101 @@ img { max-width: 100%; height: auto; display: block; }
   gap: 0.25rem 1.5rem;
   align-items: baseline;
   padding-bottom: 1rem;
-  margin-bottom: 3rem;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--band-line);
 }
-.site-nav .brand {
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  margin-right: auto;
+.site-nav .brand { font-weight: 700; letter-spacing: 0.01em; margin-right: auto; }
+.site-nav a { color: var(--band-soft); text-decoration: none; }
+.site-nav .brand a { color: var(--band-fg); }
+.site-nav a:hover { color: var(--band-fg); }
+.site-nav a[aria-current="page"] {
+  color: var(--band-fg);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 7px;
 }
-.site-nav a { color: var(--fg); text-decoration: none; }
-.site-nav .brand a { color: var(--fg); }
-.site-nav a:hover { color: var(--accent); }
-.site-nav a[aria-current="page"] { color: var(--accent); font-weight: 600; }
 
-/* ------------------------------------------------------------------ Type */
-h1, h2, h3 { font-family: var(--font-sans); line-height: 1.2; font-weight: 650; }
-/* Bare headings (e.g. CV sections): serif, with a hairline underline for rhythm */
-main h2 {
+h1.banner-title {
+  margin: auto 0 0;
+  padding-top: 2rem;
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: var(--step-2);
-  letter-spacing: -0.01em;
-  margin: 2.75rem 0 1rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--rule);
+  font-size: clamp(2.3rem, 5vw, 3.5rem);
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+  color: var(--band-fg);
+  text-shadow: 0 1px 16px rgba(0, 0, 0, 0.35);
 }
-p { margin: 0 0 1rem; }
-a { color: var(--accent); text-underline-offset: 2px; }
-a:hover { color: var(--accent-hover); }
-strong { font-weight: 700; }
+h1.banner-title::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 3px;
+  background: var(--gold);
+  margin-top: 0.9rem;
+}
+.bg-research { --bg-photo: url("assets/bg/titicaca.jpg");   --bg-pos: center 45%; }
+.bg-vitae    { --bg-photo: url("assets/bg/san-siro.jpg");    --bg-pos: center 65%; }
+.bg-teaching { --bg-photo: url("assets/bg/lake-geneva.jpg"); --bg-pos: center 45%; }
 
-/* ------------------------------------------------------------------ Hero */
+/* Inner pages: the content column rises over the bottom of the band */
+.banner:not(.band-home) + .wrap { position: relative; margin-top: -3.75rem; padding-top: 0; }
+
+/* ------------------------------------------------------------------ Home hero (inside the band) */
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 21rem;
+  grid-template-columns: minmax(0, 1fr) 17rem;
   gap: 4.5rem;
   align-items: center;
-  margin: 1rem 0 3rem;
+  margin-top: 2.75rem;
 }
 .hero .name {
   font-family: var(--font-serif);
-  font-weight: 700;
-  font-size: clamp(2.3rem, 4.4vw, 3.8rem);
+  font-weight: 600;
+  font-size: clamp(2.4rem, 4.6vw, 3.9rem);
   line-height: 1.03;
   letter-spacing: -0.015em;
-  margin: 0 0 1.15rem;
+  color: var(--band-fg);
+  margin: 0 0 0.6rem;
 }
-.hero .intro { max-width: 64ch; }
-.hero .intro p { font-size: 1.125rem; line-height: 1.65; margin: 0 0 0.9rem; }
+.hero .role {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+  color: var(--gold);
+  margin: 0 0 1.3rem;
+}
+.hero .role a { color: var(--gold); text-decoration-color: rgba(210, 191, 145, 0.5); }
+.hero .role a:hover { color: var(--band-fg); }
+.hero .intro { max-width: 62ch; }
+.hero .intro p { font-size: 1.125rem; line-height: 1.65; color: var(--band-soft); margin: 0 0 0.9rem; }
 .hero .intro p:last-child { margin-bottom: 0; }
+.hero .intro strong { color: var(--band-fg); }
+.hero .intro a { color: var(--band-fg); text-decoration-color: var(--gold); }
+.hero .intro a:hover { color: var(--gold); }
 .hero .photo {
-  width: 21rem;
+  width: 17rem;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  border-radius: 8px;
-  border: 1px solid var(--rule);
-  background: var(--card);
+  border-radius: 6px;
+  border: 5px solid var(--band-fg);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
 }
 @media (max-width: 72rem) {
-  .hero { grid-template-columns: minmax(0, 1fr) 16rem; gap: 3rem; }
-  .hero .photo { width: 16rem; }
+  .hero { grid-template-columns: minmax(0, 1fr) 14rem; gap: 3rem; }
+  .hero .photo { width: 14rem; }
 }
 @media (max-width: 56rem) {
-  .hero { grid-template-columns: minmax(0, 1fr) 12rem; gap: 2rem; }
-  .hero .photo { width: 12rem; }
+  .hero { grid-template-columns: minmax(0, 1fr) 11rem; gap: 2rem; }
+  .hero .photo { width: 11rem; }
 }
 @media (max-width: 40rem) {
-  .hero { grid-template-columns: 1fr; gap: 1.5rem; }
-  .hero .photo { width: 9rem; order: -1; }
+  .hero { grid-template-columns: 1fr; gap: 1.5rem; margin-top: 1.75rem; }
+  .hero .photo { width: 8.5rem; order: -1; border-width: 4px; }
 }
 
-/* Pill buttons — Roldán-style solid dark squircles */
-.btn-row { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.6rem; }
+/* Pill buttons in the band */
+.btn-row { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.7rem; }
 .btn {
   display: inline-flex;
   align-items: center;
@@ -162,54 +266,61 @@ strong { font-weight: 700; }
   font-weight: 550;
   line-height: 1;
   text-decoration: none;
-  padding: 0.65rem 1.1rem 0.65rem 0.95rem;
+  padding: 0.68rem 1.15rem 0.68rem 0.95rem;
   border-radius: 999px;
   border: 1px solid transparent;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 }
 .btn .icon { width: 1.05rem; height: 1.05rem; flex: none; }
 .btn:hover { transform: translateY(-1px); }
-.btn-primary { background: var(--ink); color: var(--ink-fg); }
-.btn-primary:hover { background: var(--accent); color: #fff; }
-.btn-ghost { background: var(--card); border-color: var(--rule); color: var(--fg); }
-.btn-ghost .icon { color: var(--accent); }
-.btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+.btn-primary { background: var(--band-fg); color: #14263d; }
+.btn-primary:hover { background: var(--gold); color: #14263d; }
+.btn-ghost { background: transparent; border-color: rgba(243, 239, 230, 0.35); color: var(--band-fg); }
+.btn-ghost .icon { color: var(--gold); }
+.btn-ghost:hover { border-color: var(--gold); color: var(--band-fg); background: rgba(243, 239, 230, 0.06); }
 
-/* ------------------------------------------------------------------ Flat content card */
-.card {
+/* ------------------------------------------------------------------ Cards
+   White panels lifted off the ivory by a soft shadow. A coloured top edge
+   marks the type: burgundy = job market paper, navy = working paper,
+   sand = work in progress. */
+.card,
+.paper-card,
+.rcard,
+.paper-featured,
+.sheet {
   background: var(--card);
-  border: 1px solid var(--rule);
-  border-radius: 12px;
-  padding: 1.4rem 1.6rem 1.2rem;
-  margin: 0 0 1.75rem;
-}
-.card-title {
-  font-family: var(--font-serif);
-  font-weight: 600;
-  font-size: var(--step-1);
-  margin: 0 0 0.4rem;
-  padding: 0;
   border: 0;
-  letter-spacing: -0.01em;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
 }
-.card .news li:last-child { border-bottom: 0; padding-bottom: 0; }
+.paper-featured,
+.rcard-jmp   { box-shadow: inset 0 3px 0 var(--wine), var(--shadow); }
+.paper-card.wp,
+.rcard-wp    { box-shadow: inset 0 3px 0 var(--heading), var(--shadow); }
+.paper-card.wip,
+.rcard-wip   { box-shadow: inset 0 3px 0 var(--sand), var(--shadow); }
 
-h1.page-title {
-  font-family: var(--font-serif);
-  font-weight: 600;
-  font-size: var(--step-3);
-  letter-spacing: -0.01em;
-  margin: 0 0 0.4rem;
-}
+.paper-featured .tag, .rcard-jmp .tag, .paper-featured .section-label { color: var(--wine); }
+.paper-card.wp .tag, .rcard-wp .tag { color: var(--heading); }
+.paper-card.wip .tag, .rcard-wip .tag { color: var(--sand); }
+
+.card { padding: 1.5rem 1.75rem 1.3rem; margin: 0 0 1.75rem; }
+.card .card-title { font-size: var(--step-1); margin-top: 0; }
+
+/* Inner list pages (Vitae, Teaching & Writing): one sheet holds all sections */
+.sheet { padding: 2.25rem clamp(1.25rem, 4vw, 3rem) 2.5rem; }
+.sheet > :first-child { margin-top: 0; }
+.sheet .section-label { font-size: var(--step-1); margin-top: 2.75rem; }
+.sheet > section:first-child .section-label { margin-top: 0; }
 
 /* ------------------------------------------------------------------ Home: research cards */
-.home-research { margin: 0 0 2.25rem; }
+.home-research { margin: 0 0 2.5rem; }
 .section-head {
   display: flex;
-  align-items: baseline;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 1rem;
-  margin: 0 0 0.9rem;
+  margin: 3rem 0 1.1rem;
 }
 .section-head .card-title { margin: 0; }
 .section-head .more {
@@ -217,75 +328,76 @@ h1.page-title {
   font-size: var(--step--1);
   font-weight: 550;
   text-decoration: none;
+  padding-bottom: 0.2rem;
 }
 .section-head .more:hover { text-decoration: underline; }
 .research-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.1rem;
+  gap: 1.25rem;
 }
 .rcard {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
-  background: var(--card);
-  border: 1px solid var(--rule);
-  border-radius: 12px;
-  padding: 1.15rem 1.3rem 1.25rem;
+  padding: 1.35rem 1.4rem 1.4rem;
   color: var(--fg);
   text-decoration: none;
-  transition: border-color 0.15s ease, transform 0.15s ease;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
-.rcard:hover { border-color: var(--accent); color: var(--fg); transform: translateY(-2px); }
-.rcard .tag { align-self: flex-start; margin-bottom: 0.35rem; }
-.rcard-jmp { border-left: 3px solid var(--accent); }
-.rcard-jmp .tag { color: var(--accent); }
+.rcard:hover { color: var(--fg); transform: translateY(-3px); }
+.rcard-jmp:hover { box-shadow: inset 0 3px 0 var(--wine), var(--shadow-hover); }
+.rcard-wp:hover  { box-shadow: inset 0 3px 0 var(--heading), var(--shadow-hover); }
+.rcard-wip:hover { box-shadow: inset 0 3px 0 var(--sand), var(--shadow-hover); }
+.rcard .tag { margin-bottom: 0.3rem; }
 .rcard-title {
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 1.2rem;
+  font-size: 1.22rem;
   line-height: 1.3;
   letter-spacing: -0.01em;
+  color: var(--heading);
 }
 .rcard:hover .rcard-title { color: var(--accent); }
 .rcard-meta { font-family: var(--font-sans); font-size: var(--step--1); color: var(--muted); }
-.rcard-text { font-size: 1rem; line-height: 1.55; margin-top: 0.25rem; }
+.rcard-text { font-size: 1rem; line-height: 1.55; margin-top: 0.3rem; }
 @media (max-width: 56rem) { .research-cards { grid-template-columns: minmax(0, 1fr); } }
 
 /* ------------------------------------------------------------------ News list */
-.news { list-style: none; padding: 0; margin: 1rem 0 0; }
+.news { list-style: none; padding: 0; margin: 0.5rem 0 0; }
 .news li {
   display: grid;
   grid-template-columns: 11rem 1fr;
   gap: 0.5rem 1.25rem;
-  padding: 0.7rem 0;
+  padding: 0.8rem 0;
   border-bottom: 1px solid var(--rule);
 }
-.news .date { font-family: var(--font-sans); font-size: var(--step--1); color: var(--muted); padding-top: 0.15rem; }
+.news li:last-child { border-bottom: 0; padding-bottom: 0.2rem; }
+.news .date {
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--wine);
+  padding-top: 0.15rem;
+}
 @media (max-width: 34rem) { .news li { grid-template-columns: 1fr; gap: 0.15rem; } }
 
 /* ------------------------------------------------------------------ Research entries */
 .paper { margin: 0 0 2rem; }
-.paper .title { font-weight: 600; font-size: var(--step-1); font-family: var(--font-serif); line-height: 1.3; margin: 0 0 0.3rem; letter-spacing: -0.01em; }
+.paper .title {
+  font-weight: 600;
+  font-size: var(--step-1);
+  font-family: var(--font-serif);
+  line-height: 1.3;
+  margin: 0 0 0.3rem;
+  letter-spacing: -0.01em;
+  color: var(--heading);
+}
 .paper .title a { text-decoration: none; }
 .paper .title a:hover { text-decoration: underline; }
 .paper .meta { font-family: var(--font-sans); font-size: var(--step--1); color: var(--muted); margin: 0 0 0.5rem; }
 .paper .coverage { font-family: var(--font-sans); font-size: var(--step--1); }
 .paper .meta-venue { font-style: italic; margin-top: -0.35rem; }
-
-/* Small uppercase labels — one style shared by section headings and status tags */
-.section-label,
-.tag {
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 650;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--muted);
-}
-.section-label { margin: 3rem 0 1rem; padding: 0; border: 0; }
-/* Papers within a section are separated by hairlines */
-.paper + .paper { border-top: 1px solid var(--rule); padding-top: 1.5rem; }
 
 /* Title row: title left, status tag right; the tag wraps under the title on narrow screens */
 .paper-head {
@@ -296,29 +408,22 @@ h1.page-title {
   gap: 0.3rem 1rem;
 }
 .paper-head .title { flex: 1 1 20rem; }
-.tag {
-  white-space: nowrap;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  padding: 0.12rem 0.6rem;
-  margin-bottom: 0.4rem;
-}
 
-/* Job market paper: its own card with an accent bar */
-.paper-featured {
-  background: var(--card);
-  border: 1px solid var(--rule);
-  border-left: 3px solid var(--accent);
-  border-radius: 12px;
-  padding: 1.3rem 1.6rem 0.4rem;
-  margin: 2rem 0 0;
-}
-.paper-featured .section-label { color: var(--accent); margin: 0 0 0.6rem; }
-.paper-featured .paper { margin-bottom: 1rem; }
-.paper-featured .tag { background: var(--bg); }
+/* One- or two-sentence summary under a paper's authors, quoted from its abstract */
+.lede { margin: 0.8rem 0 0; font-size: 1.0625rem; line-height: 1.6; }
+
 /* JMP feature (research page): text and buttons left, headline figure right.
    The figure spans both rows, so an opened abstract grows the left column only. */
-.jmp-feature { padding: 1.5rem 1.8rem 1.6rem; }
+.paper-featured { padding: 1.75rem 2rem 1.9rem; margin: 0; }
+.paper-featured .section-label {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 650;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin: 0 0 0.7rem;
+}
+.paper-featured .section-label::before { display: none; }
 .jmp-feature .paper { margin: 0; }
 .jmp-feature .title { font-size: var(--step-2); }
 .jmp-grid {
@@ -330,14 +435,14 @@ h1.page-title {
   align-items: start;
 }
 .jmp-head { grid-area: head; }
-.jmp-grid .paper-actions { grid-area: actions; margin-top: 1.2rem; }
+.jmp-grid .paper-actions { grid-area: actions; margin-top: 1.3rem; }
 /* Sticky: with the abstract open, the figure stays beside the text */
 .jmp-fig { grid-area: fig; margin: 0.2rem 0 0; position: sticky; top: 1.5rem; }
 .jmp-fig img {
   width: 100%;
   background: #fff;              /* the chart is drawn on white, also in dark mode */
   border: 1px solid var(--rule);
-  border-radius: 8px;
+  border-radius: 6px;
   padding: 0.5rem;
 }
 .jmp-fig figcaption {
@@ -351,11 +456,8 @@ h1.page-title {
   .jmp-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "fig" "actions"; gap: 1.2rem 0; }
   .jmp-grid .paper-actions { margin-top: 0; }
   .jmp-fig { position: static; }
-  .jmp-feature { padding: 1.3rem 1.2rem 1.4rem; }
+  .paper-featured { padding: 1.4rem 1.25rem 1.5rem; }
 }
-
-/* One- or two-sentence summary under a paper's authors, quoted from its abstract */
-.lede { margin: 0.8rem 0 0; font-size: 1.0625rem; line-height: 1.6; }
 
 /* Other papers: two cards side by side, one column on narrow screens */
 .paper-grid {
@@ -364,47 +466,41 @@ h1.page-title {
   gap: 1.25rem;
   align-items: start;
 }
-.paper-card,
-.paper-card + .paper-card {
-  background: var(--card);
-  border: 1px solid var(--rule);
-  border-radius: 12px;
-  padding: 1.25rem 1.5rem 1.4rem;
-  margin: 0;
-}
-.paper-card .tag { display: inline-block; margin-bottom: 0.75rem; }
-.paper-card details.abstract > p { background: var(--bg); }
+.paper-card { padding: 1.4rem 1.6rem 1.5rem; margin: 0; }
+.paper-card .tag { margin-bottom: 0.7rem; }
 @media (max-width: 48rem) { .paper-grid { grid-template-columns: minmax(0, 1fr); } }
 
-/* Action row under each paper: [Abstract ▾] [Draft]. The abstract drops down
+/* Action row under each paper: [Abstract ▾] [Paper (PDF)]. The abstract drops down
    below the row (native <details>, no JS). The summary has a fixed width so the
-   Draft button can sit beside it and stay put when the abstract opens. */
-.paper-actions { position: relative; margin-top: 0.7rem; }
+   PDF button can sit beside it and stay put when the abstract opens. */
+.paper-actions { position: relative; margin-top: 0.9rem; }
 .paper-btn,
 details.abstract > summary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  height: 2.1rem;
-  padding: 0 0.95rem;
+  height: 2.2rem;
+  padding: 0 1rem;
   font-family: var(--font-sans);
   font-size: var(--step--1);
   font-weight: 550;
   line-height: 1;
-  color: var(--fg);
+  color: var(--heading);
   background: transparent;
   border: 1px solid var(--rule);
-  border-radius: 8px;
+  border-radius: 999px;
   text-decoration: none;
-  transition: border-color 0.15s ease, color 0.15s ease;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
 }
-a.paper-btn:hover,
 details.abstract > summary:hover,
-details.abstract[open] > summary { border-color: var(--accent); color: var(--accent); }
+details.abstract[open] > summary { border-color: var(--wine); color: var(--wine); }
+/* The PDF link is the main action: filled navy */
+a.paper-btn { background: var(--heading); border-color: var(--heading); color: var(--card); }
+a.paper-btn:hover { background: var(--wine); border-color: var(--wine); color: #fff; }
 
 details.abstract > summary {
-  width: 7.25rem;
+  width: 7.5rem;
   cursor: pointer;
   list-style: none;
   user-select: none;
@@ -422,19 +518,19 @@ details.abstract > summary::after {
 }
 details.abstract[open] > summary::after { transform: translateY(0.12rem) rotate(225deg); }
 
-/* Draft button beside the summary: offset = summary width + gap */
-details.abstract + .paper-btn { position: absolute; top: 0; left: calc(7.25rem + 0.6rem); }
+/* PDF button beside the summary: offset = summary width + gap */
+details.abstract + .paper-btn { position: absolute; top: 0; left: calc(7.5rem + 0.6rem); }
 
 details.abstract > p {
-  margin: 0.6rem 0 0;
-  padding: 1rem 1.2rem;
+  margin: 0.8rem 0 0;
+  padding: 1.1rem 1.3rem;
   max-width: 80ch;
   color: var(--fg);
   font-size: 1.0625rem;
   line-height: 1.6;
-  background: var(--card);
-  border: 1px solid var(--rule);
-  border-radius: 10px;
+  background: var(--bg);
+  border-left: 3px solid var(--rule);
+  border-radius: 0 6px 6px 0;
   animation: abstract-drop 0.18s ease-out;
 }
 @keyframes abstract-drop {
@@ -442,11 +538,11 @@ details.abstract > p {
   to   { opacity: 1; transform: none; }
 }
 
-/* Dated one-line entries (CV page, Policy & Teaching): date in a narrow left column */
+/* Dated one-line entries (CV page, Teaching & Writing): date in a narrow left column */
 .vitae {
   display: grid;
-  grid-template-columns: 7.5rem 1fr;
-  gap: 0.55rem 1.25rem;
+  grid-template-columns: 8rem 1fr;
+  gap: 0.6rem 1.25rem;
   margin: 0;
 }
 .vitae dt {
@@ -462,61 +558,27 @@ details.abstract > p {
 .vitae dd a:hover { text-decoration: underline; }
 @media (max-width: 34rem) {
   .vitae { grid-template-columns: 1fr; gap: 0.1rem; }
-  .vitae dd { margin-bottom: 0.6rem; }
+  .vitae dd { margin-bottom: 0.7rem; }
 }
 
-/* ------------------------------------------------------------------ Footer */
+/* ------------------------------------------------------------------ Footer
+   A navy band, full width: the shadow paints the band past the column and
+   clip-path keeps it from adding a horizontal scrollbar. */
 .site-foot {
   font-family: var(--font-sans);
   font-size: var(--step--1);
-  color: var(--muted);
-  margin-top: 4rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--rule);
+  color: var(--band-muted);
+  background: var(--navy);
+  box-shadow: 0 0 0 100vmax var(--navy);
+  clip-path: inset(0 -100vmax);
+  margin-top: 5rem;
+  padding: 2rem 0 2.25rem;
 }
-
-/* ------------------------------------------------------------------ Photo banner
-   Inner pages open with one of Guido's photos behind the nav and the page
-   title (white text over a dark scrim). Remove the <header class="banner">
-   and the body class to go back to the plain layout. */
-.banner {
-  position: relative;
-  color: #fff;
-  background:
-    linear-gradient(rgba(10, 14, 20, 0.40), rgba(10, 14, 20, 0.10) 45%, rgba(10, 14, 20, 0.20)),
-    var(--bg-photo) var(--bg-pos, center) / cover no-repeat,
-    #2a3038;
-}
-.banner-inner {
-  display: flex;
-  flex-direction: column;
-  min-height: clamp(14rem, 34vh, 21rem);
-  padding-bottom: 2rem;
-}
-.banner-inner h1.banner-title { margin-block: auto; }
-.banner .site-nav { border-bottom-color: rgba(255, 255, 255, 0.28); margin-bottom: 1.5rem; }
-.banner .site-nav a,
-.banner .site-nav .brand a { color: #fff; }
-.banner .site-nav a:hover { color: #fff; text-decoration: underline; }
-.banner .site-nav a[aria-current="page"] { color: #fff; text-decoration: underline; text-underline-offset: 6px; }
-h1.banner-title {
-  display: table;
-  margin: 0 auto;
-  padding: 0.45rem 2rem;
-  border: 3px solid #fff;
-  color: #fff;
-  font-size: clamp(1.9rem, 4vw, 2.9rem);
-  text-align: center;
-  text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55);
-  background: rgba(10, 14, 20, 0.18);
-}
-.banner + .wrap { padding-top: 0.5rem; }
-.bg-research { --bg-photo: url("assets/bg/titicaca.jpg");          --bg-pos: center 45%; }
-.bg-vitae    { --bg-photo: url("assets/bg/san-siro.jpg");           --bg-pos: center 65%; }
-.bg-teaching { --bg-photo: url("assets/bg/lake-geneva.jpg");        --bg-pos: center 45%; }
+.site-foot p { margin: 0; }
 
 /* ------------------------------------------------------------------ A11y */
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.banner :focus-visible { outline-color: var(--gold); }
 .skip-link {
   position: absolute; left: -9999px; top: 0;
   font-family: var(--font-sans); background: var(--accent); color: #fff;
@@ -530,11 +592,15 @@ h1.banner-title {
 
 /* ------------------------------------------------------------------ Print */
 @media print {
-  :root { --bg: #fff; --fg: #000; --muted: #333; --accent: #000; --rule: #999; --ink: #000; --ink-fg: #fff; }
+  :root { --bg: #fff; --fg: #000; --muted: #333; --accent: #000; --rule: #999; --heading: #000; --card: #fff; --wine: #000; }
   body { font-size: 11pt; }
   .site-nav, .skip-link, .btn-row { display: none; }
   .banner { background: none; color: #000; }
-  h1.banner-title { color: #000; border: 0; padding: 0; margin: 0; text-shadow: none; }
+  .banner-inner { min-height: 0; padding-bottom: 1rem; }
+  .banner:not(.band-home) + .wrap { margin-top: 0; }
+  h1.banner-title, .hero .name, .hero .role, .hero .intro p { color: #000; text-shadow: none; }
+  .card, .paper-card, .rcard, .paper-featured, .sheet { box-shadow: none; border: 1px solid #999; }
+  .site-foot { background: none; box-shadow: none; color: #333; }
   a { color: #000; text-decoration: underline; }
   details.abstract > summary, .paper-btn { display: none; }
   details.abstract > p { display: block !important; background: none; border: 0; padding: 0; }

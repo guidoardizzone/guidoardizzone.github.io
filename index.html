@@ -46,7 +46,9 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <div class="wrap">
+  <!-- Navy band: nav + hero (name, role, intro, buttons, photo) -->
+  <header class="banner band-home">
+    <div class="wrap banner-inner">
     <!-- SHARED NAV — keep identical across all four pages -->
     <nav class="site-nav" aria-label="Primary">
       <span class="brand"><a href="index.html">Guido Ardizzone</a></span>
@@ -57,14 +59,12 @@
     </nav>
     <!-- /SHARED NAV -->
 
-    <main id="main">
-      <header class="hero">
+      <div class="hero">
         <div>
           <h1 class="name">Guido Ardizzone</h1>
+          <p class="role">PhD Candidate in Economics ·
+            <a href="https://www.graduateinstitute.ch/">Geneva Graduate Institute (IHEID)</a></p>
           <div class="intro">
-            <p><strong>I am a PhD candidate in Economics</strong> at the
-            <a href="https://www.graduateinstitute.ch/"><strong>Geneva Graduate Institute (IHEID)</strong></a>.</p>
-
             <p>My research interests are in <strong>sovereign debt</strong>,
             <strong>macro-finance</strong>, and <strong>banking</strong>. My job market paper
             studies how sovereign risk affects bank lending and firms' access to credit during
@@ -91,7 +91,12 @@
         </div>
         <img class="photo" src="assets/headshot.jpg" width="340" height="420"
              alt="Guido Ardizzone">
-      </header>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <main id="main">
 
       <!-- Research teaser: one card per paper, each links to its entry on research.html.
            Summaries are taken from the abstracts. -->
@@ -108,14 +113,14 @@
             <span class="rcard-text">How a sovereign debt crisis changes the maturity of bank
             credit to the corporate sector.</span>
           </a>
-          <a class="rcard" href="research.html#senior-debt">
+          <a class="rcard rcard-wp" href="research.html#senior-debt">
             <span class="tag">Working paper</span>
             <span class="rcard-title">Senior Debt and Market Access</span>
             <span class="rcard-meta">with Agustín Velasquez and Mahamoud Islam (IMF)</span>
             <span class="rcard-text">How multilateral lending affects the pricing of private
             sovereign debt.</span>
           </a>
-          <a class="rcard" href="research.html#sanctions">
+          <a class="rcard rcard-wip" href="research.html#sanctions">
             <span class="tag">Work in progress</span>
             <span class="rcard-title">Sanctions, Lending, and the Bank Ownership Channel</span>
             <span class="rcard-meta">with Matteo Ficarra</span>
