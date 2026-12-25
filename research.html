@@ -43,13 +43,26 @@
 
     <main id="main" class="prose">
 
-      <section class="paper-featured" aria-labelledby="jmp-h">
+      <!-- Job market paper: text left, headline figure right (stacks on narrow screens) -->
+      <section class="paper-featured jmp-feature" id="jmp" aria-labelledby="jmp-h">
         <h2 id="jmp-h" class="section-label">Job Market Paper</h2>
-        <article class="paper">
-          <div class="paper-head">
-            <p class="title">Sovereign Risk and the Maturity of Bank Credit</p>
+        <article class="paper jmp-grid">
+          <div class="jmp-head">
+            <div class="paper-head">
+              <p class="title">Sovereign Risk and the Maturity of Bank Credit</p>
+            </div>
+            <p class="meta">Single-authored</p>
+            <!-- Lede: sentences from the abstract, not new claims -->
+            <p class="lede">I study how a sovereign debt crisis changes the maturity of bank credit
+            to the corporate sector. More exposed banks cut medium- and long-term credit, while
+            their short-term credit showed no difference.</p>
           </div>
-          <p class="meta">Single-authored</p>
+          <figure class="jmp-fig">
+            <img src="assets/jmp-credit-by-maturity.png" width="1100" height="826" loading="lazy"
+                 alt="Line chart, 2009 to 2012. After 2010, credit above one year at more exposed banks falls steadily to about minus 6 percentage points by 2012, while credit up to one year stays close to zero.">
+            <figcaption>Credit by maturity at banks with larger holdings of distressed sovereign
+            debt, relative to 2010Q1. Shaded bands are 95 percent confidence intervals.</figcaption>
+          </figure>
           <div class="paper-actions">
             <details class="abstract">
               <summary>Abstract</summary>
@@ -74,9 +87,12 @@
         </article>
       </section>
 
-      <section aria-labelledby="wp-h">
-        <h2 id="wp-h" class="section-label">Working Papers</h2>
-        <article class="paper">
+      <!-- Other papers: one card each, side by side; the tag gives the status -->
+      <section aria-labelledby="other-h">
+        <h2 id="other-h" class="section-label">Other Papers</h2>
+        <div class="paper-grid">
+        <article class="paper paper-card" id="senior-debt">
+          <span class="tag">Working paper</span>
           <div class="paper-head">
             <p class="title">Senior Debt and Market Access</p>
           </div>
@@ -87,6 +103,8 @@
             <!-- TODO: Mahamoud Islam URL — plain text until supplied -->
             Mahamoud Islam (IMF)
           </p>
+          <p class="lede">How multilateral lending, which receives de facto preferred creditor
+          treatment, affects the pricing of private sovereign debt.</p>
           <div class="paper-actions">
             <details class="abstract">
               <summary>Abstract</summary>
@@ -118,11 +136,9 @@
                  -->
           </div>
         </article>
-      </section>
 
-      <section aria-labelledby="wip-h">
-        <h2 id="wip-h" class="section-label">Work in Progress</h2>
-        <article class="paper">
+        <article class="paper paper-card" id="sanctions">
+          <span class="tag">Work in progress</span>
           <div class="paper-head">
             <p class="title">Sanctions, Lending, and the Bank Ownership Channel</p>
           </div>
@@ -130,6 +146,8 @@
             with
             <a href="https://sites.google.com/view/matteoficarra/home-page">Matteo Ficarra</a>
           </p>
+          <p class="lede">The impact of sanctions on bank lending, with a focus on the role of
+          bank ownership.</p>
           <div class="paper-actions">
             <details class="abstract">
               <summary>Abstract</summary>
@@ -152,6 +170,7 @@
                  -->
           </div>
         </article>
+        </div>
       </section>
     </main>
 

@@ -202,6 +202,56 @@ h1.page-title {
   margin: 0 0 0.4rem;
 }
 
+/* ------------------------------------------------------------------ Home: research cards */
+.home-research { margin: 0 0 2.25rem; }
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 0.9rem;
+}
+.section-head .card-title { margin: 0; }
+.section-head .more {
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
+  font-weight: 550;
+  text-decoration: none;
+}
+.section-head .more:hover { text-decoration: underline; }
+.research-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+.rcard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 1.15rem 1.3rem 1.25rem;
+  color: var(--fg);
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.rcard:hover { border-color: var(--accent); color: var(--fg); transform: translateY(-2px); }
+.rcard .tag { align-self: flex-start; margin-bottom: 0.35rem; }
+.rcard-jmp { border-left: 3px solid var(--accent); }
+.rcard-jmp .tag { color: var(--accent); }
+.rcard-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.2rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.rcard:hover .rcard-title { color: var(--accent); }
+.rcard-meta { font-family: var(--font-sans); font-size: var(--step--1); color: var(--muted); }
+.rcard-text { font-size: 1rem; line-height: 1.55; margin-top: 0.25rem; }
+@media (max-width: 56rem) { .research-cards { grid-template-columns: minmax(0, 1fr); } }
+
 /* ------------------------------------------------------------------ News list */
 .news { list-style: none; padding: 0; margin: 1rem 0 0; }
 .news li {
@@ -266,6 +316,66 @@ h1.page-title {
 .paper-featured .section-label { color: var(--accent); margin: 0 0 0.6rem; }
 .paper-featured .paper { margin-bottom: 1rem; }
 .paper-featured .tag { background: var(--bg); }
+/* JMP feature (research page): text and buttons left, headline figure right.
+   The figure spans both rows, so an opened abstract grows the left column only. */
+.jmp-feature { padding: 1.5rem 1.8rem 1.6rem; }
+.jmp-feature .paper { margin: 0; }
+.jmp-feature .title { font-size: var(--step-2); }
+.jmp-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-areas: "head fig" "actions fig";
+  grid-template-rows: auto 1fr;
+  gap: 0 2.75rem;
+  align-items: start;
+}
+.jmp-head { grid-area: head; }
+.jmp-grid .paper-actions { grid-area: actions; margin-top: 1.2rem; }
+/* Sticky: with the abstract open, the figure stays beside the text */
+.jmp-fig { grid-area: fig; margin: 0.2rem 0 0; position: sticky; top: 1.5rem; }
+.jmp-fig img {
+  width: 100%;
+  background: #fff;              /* the chart is drawn on white, also in dark mode */
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 0.5rem;
+}
+.jmp-fig figcaption {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--muted);
+  margin-top: 0.6rem;
+}
+@media (max-width: 56rem) {
+  .jmp-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "fig" "actions"; gap: 1.2rem 0; }
+  .jmp-grid .paper-actions { margin-top: 0; }
+  .jmp-fig { position: static; }
+  .jmp-feature { padding: 1.3rem 1.2rem 1.4rem; }
+}
+
+/* One- or two-sentence summary under a paper's authors, quoted from its abstract */
+.lede { margin: 0.8rem 0 0; font-size: 1.0625rem; line-height: 1.6; }
+
+/* Other papers: two cards side by side, one column on narrow screens */
+.paper-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+.paper-card,
+.paper-card + .paper-card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem 1.4rem;
+  margin: 0;
+}
+.paper-card .tag { display: inline-block; margin-bottom: 0.75rem; }
+.paper-card details.abstract > p { background: var(--bg); }
+@media (max-width: 48rem) { .paper-grid { grid-template-columns: minmax(0, 1fr); } }
+
 /* Action row under each paper: [Abstract ▾] [Draft]. The abstract drops down
    below the row (native <details>, no JS). The summary has a fixed width so the
    Draft button can sit beside it and stay put when the abstract opens. */
@@ -380,11 +490,11 @@ details.abstract > p {
 .banner-inner {
   display: flex;
   flex-direction: column;
-  min-height: clamp(22rem, 58vh, 36rem);
-  padding-bottom: 3rem;
+  min-height: clamp(14rem, 34vh, 21rem);
+  padding-bottom: 2rem;
 }
 .banner-inner h1.banner-title { margin-block: auto; }
-.banner .site-nav { border-bottom-color: rgba(255, 255, 255, 0.28); margin-bottom: 3.5rem; }
+.banner .site-nav { border-bottom-color: rgba(255, 255, 255, 0.28); margin-bottom: 1.5rem; }
 .banner .site-nav a,
 .banner .site-nav .brand a { color: #fff; }
 .banner .site-nav a:hover { color: #fff; text-decoration: underline; }
@@ -392,10 +502,10 @@ details.abstract > p {
 h1.banner-title {
   display: table;
   margin: 0 auto;
-  padding: 0.6rem 2.5rem;
+  padding: 0.45rem 2rem;
   border: 3px solid #fff;
   color: #fff;
-  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-size: clamp(1.9rem, 4vw, 2.9rem);
   text-align: center;
   text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55);
   background: rgba(10, 14, 20, 0.18);
@@ -429,4 +539,6 @@ h1.banner-title {
   details.abstract > summary, .paper-btn { display: none; }
   details.abstract > p { display: block !important; background: none; border: 0; padding: 0; }
   .paper { page-break-inside: avoid; }
+  .jmp-grid { display: block; }
+  .jmp-fig { max-width: 60%; margin: 0.8rem 0; }
 }
